@@ -2,17 +2,22 @@
   <div class="faixa-filtros">
     <span class="competencia">{{ competencia }}</span>
     <div class="filtros">
-      <select class="filtro" (change)="aoMudarTerritorio($any($event.target).value)">
-        <option value="" [selected]="territorioSelecionado === null">Pernambuco (todos)</option>
-        @for (m of municipios; track m.id) {
-          <option [value]="m.id" [selected]="territorioSelecionado === m.id">{{ m.nome }}</option>
-        }
-      </select>
+      <app-dropdown
+        [opcoes]="opcoesTerritorio"
+        [valor]="territorioSelecionado"
+        icone="localizacao"
+        rotuloPadrao="PE - Municípios"
+        (valorChange)="aoMudarTerritorio($event)"
+      />
 
-      <select class="filtro" (change)="aoMudarPeriodo($any($event.target).value)">
-        <option value="3" [selected]="periodoSelecionado === 3">Últimos 3 meses</option>
-        <option value="6" [selected]="periodoSelecionado === 6">Últimos 6 meses</option>
-      </select>
+      <app-dropdown
+        [opcoes]="opcoesPeriodo"
+        [valor]="periodoSelecionado"
+        [permitirLimpar]="false"
+        icone="calendario"
+        rotuloPadrao="Últimos 6 meses"
+        (valorChange)="aoMudarPeriodo($event)"
+      />
 
       @if (filtrosAtivos) {
         <button type="button" class="botao-limpar-filtros" (click)="limparFiltros()">Limpar filtros</button>
@@ -21,7 +26,10 @@
   </div>
 
   @if (carregando) {
-    <p>Carregando painel...</p>
+    <div class="carregando">
+      <span class="carregando-spinner"></span>
+      Carregando painel...
+    </div>
   }
 
   @if (erro) {
@@ -35,10 +43,12 @@
       <article class="cartao-indicador">
         <div class="cartao-indicador-topo">
           <span class="rotulo">Municípios monitorados</span>
-          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z" />
-            <path d="M9 7v13M15 4v13" />
-          </svg>
+          <span class="icone-caixa icone-caixa-municipios">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z" />
+              <path d="M9 7v13M15 4v13" />
+            </svg>
+          </span>
         </div>
         <span class="valor">{{ totalMunicipios }}</span>
         <span class="descricao">Com indicadores disponíveis</span>
@@ -47,36 +57,42 @@
       <article class="cartao-indicador">
         <div class="cartao-indicador-topo">
           <span class="rotulo">Alertas ativos</span>
-          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-            <path d="M10 21a2 2 0 0 0 4 0" />
-          </svg>
+          <span class="icone-caixa icone-caixa-alertas">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10 21a2 2 0 0 0 4 0" />
+            </svg>
+          </span>
         </div>
-        <span class="valor destaque-vermelho">{{ alertas.length }}</span>
+        <span class="valor">{{ alertas.length }}</span>
         <span class="descricao">Acima do limiar de referência</span>
       </article>
 
       <article class="cartao-indicador">
         <div class="cartao-indicador-topo">
           <span class="rotulo">Com prioridade alta</span>
-          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 3v18" />
-            <path d="M5 4h11l-2.5 4L16 12H5" />
-          </svg>
+          <span class="icone-caixa icone-caixa-prioridade">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 3v18" />
+              <path d="M5 4h11l-2.5 4L16 12H5" />
+            </svg>
+          </span>
         </div>
-        <span class="valor destaque-vermelho">{{ totalPrioridadeAlta }}</span>
+        <span class="valor">{{ totalPrioridadeAlta }}</span>
         <span class="descricao">Requerem atenção prioritária</span>
       </article>
 
       <article class="cartao-indicador">
         <div class="cartao-indicador-topo">
           <span class="rotulo">População residente</span>
-          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1" />
-            <circle cx="10" cy="7" r="3.5" />
-            <path d="M22 20v-1a3.5 3.5 0 0 0-2.5-3.35" />
-            <path d="M16.5 3.65a3.5 3.5 0 0 1 0 6.7" />
-          </svg>
+          <span class="icone-caixa icone-caixa-populacao">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1" />
+              <circle cx="10" cy="7" r="3.5" />
+              <path d="M22 20v-1a3.5 3.5 0 0 0-2.5-3.35" />
+              <path d="M16.5 3.65a3.5 3.5 0 0 1 0 6.7" />
+            </svg>
+          </span>
         </div>
         <span class="valor">{{ formatarNumero(populacaoTotal) }}</span>
         <span class="descricao">Nos municípios monitorados</span>
@@ -91,7 +107,7 @@
           @if (municipioFoco) {
             <div class="chip-regiao-atual">
               <span>Região atual</span>
-              <strong>{{ municipioFoco.nome }}</strong>
+              <strong [title]="municipioFoco.nome">{{ municipioFoco.nome }}</strong>
             </div>
           }
         </div>
@@ -110,13 +126,15 @@
         <h3>Municípios para acompanhar</h3>
 
         @if (alertas.length === 0) {
-          <p>
-            @if (territorioSelecionado) {
-              Nenhum alerta ativo para o município selecionado.
-            } @else {
-              Nenhum alerta ativo no momento.
-            }
-          </p>
+          <app-empty-state
+            [type]="territorioSelecionado ? 'no-data' : 'initial'"
+            [title]="territorioSelecionado ? 'Nenhum alerta encontrado' : 'Nenhum alerta ativo'"
+            [description]="
+              territorioSelecionado
+                ? 'Não há alertas ativos para o município selecionado nesta competência.'
+                : 'Quando um indicador ultrapassar o limiar de referência, o alerta aparece aqui.'
+            "
+          />
         } @else {
           <ul class="lista-alertas">
             @for (alerta of alertas; track alerta.id; let i = $index) {
@@ -125,10 +143,13 @@
                   <span class="numero" [style.background]="corPrioridade(alerta.gravidade)">{{ numero(i) }}</span>
 
                   <div class="info">
-                    <strong class="municipio">
+                    <strong class="municipio" [title]="municipioDoAlerta(alerta.municipio_id)?.nome ?? ('Município #' + alerta.municipio_id)">
                       {{ municipioDoAlerta(alerta.municipio_id)?.nome ?? ('Município #' + alerta.municipio_id) }}
                     </strong>
-                    <span class="subtitulo-alerta">
+                    <span
+                      class="subtitulo-alerta"
+                      [title]="(municipioDoAlerta(alerta.municipio_id)?.regiao_saude?.nome ?? '—') + ' · ' + (alerta.indicador?.nome_curto ?? alerta.indicador?.nome ?? 'Indicador')"
+                    >
                       {{ municipioDoAlerta(alerta.municipio_id)?.regiao_saude?.nome ?? '—' }}
                       · {{ alerta.indicador?.nome_curto ?? alerta.indicador?.nome ?? 'Indicador' }}
                     </span>
@@ -154,7 +175,7 @@
           <div class="foco">
             <div class="foco-cabecalho">
               <span class="bolinha" [style.background]="corPrioridade(municipioFoco.prioridade?.nivel ?? '')"></span>
-              <strong>{{ municipioFoco.nome }} em foco</strong>
+              <strong [title]="municipioFoco.nome + ' em foco'">{{ municipioFoco.nome }} em foco</strong>
             </div>
 
             <div class="foco-grade">
@@ -180,16 +201,26 @@
       <div class="cartao-variacao">
         <div class="cartao-variacao-cabecalho">
           <h3>Variação no último período</h3>
-          <button type="button" class="botao-baixar" (click)="baixarVariacoes()">Baixar dados</button>
+          <button type="button" class="botao-baixar" (click)="abrirEscolhaFormato()" title="Baixar resumo do mês (indicadores + alertas)">
+            Baixar relatório do mês
+          </button>
         </div>
 
         @if (variacoes.length === 0) {
-          <p>Sem dados de variação disponíveis.</p>
+          <app-empty-state
+            [type]="territorioSelecionado ? 'no-data' : 'initial'"
+            title="Sem dados de variação"
+            [description]="
+              territorioSelecionado
+                ? 'Não há indicadores com variação calculada para o município selecionado.'
+                : 'Os dados de variação aparecem aqui assim que houver indicadores disponíveis.'
+            "
+          />
         } @else {
           <ul class="barras-variacao">
             @for (v of variacoes; track v.indicador_id) {
               <li>
-                <span class="rotulo-barra">{{ v.nome_curto ?? v.nome }}</span>
+                <span class="rotulo-barra" [title]="v.nome_curto ?? v.nome">{{ v.nome_curto ?? v.nome }}</span>
                 <div class="trilho">
                   <div
                     class="preenchido"
@@ -216,7 +247,10 @@
 
         @if (alertaDestaque) {
           <div class="superficie-alerta">
-            <strong class="titulo-alerta">
+            <strong
+              class="titulo-alerta"
+              [title]="(municipioDoAlerta(alertaDestaque.municipio_id)?.nome ?? '') + ' · ' + (alertaDestaque.indicador?.nome_curto ?? alertaDestaque.indicador?.nome ?? '')"
+            >
               {{ municipioDoAlerta(alertaDestaque.municipio_id)?.nome }}
               · {{ alertaDestaque.indicador?.nome_curto ?? alertaDestaque.indicador?.nome }}
             </strong>
@@ -231,15 +265,47 @@
             Ver indicadores de {{ municipioDoAlerta(alertaDestaque.municipio_id)?.nome }}
           </a>
         } @else {
-          <p>
-            @if (territorioSelecionado) {
-              Nenhuma decisão pendente para o município selecionado.
-            } @else {
-              Nenhuma decisão pendente no momento.
-            }
-          </p>
+          <app-empty-state
+            [type]="territorioSelecionado ? 'no-data' : 'initial'"
+            [title]="territorioSelecionado ? 'Nenhuma decisão pendente' : 'Tudo em dia'"
+            [description]="
+              territorioSelecionado
+                ? 'Não há decisões pendentes para o município selecionado.'
+                : 'Quando houver uma decisão prioritária, ela aparece aqui.'
+            "
+          />
         }
       </div>
     </div>
+  }
+
+  @if (escolhaFormatoAberta) {
+    <app-modal titulo="Baixar relatório do mês" tamanho="pequeno" (fechar)="fecharEscolhaFormato()">
+      <p class="texto-escolha-formato">Escolha o formato do resumo de indicadores e alertas do mês.</p>
+
+      <div class="opcoes-formato">
+        <button type="button" class="opcao-formato" (click)="baixarPdf()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" />
+            <path d="M14 3v6h6" />
+          </svg>
+          <span>
+            <strong>PDF</strong>
+            <small>Relatório formatado, com a identidade visual do sistema</small>
+          </span>
+        </button>
+
+        <button type="button" class="opcao-formato" (click)="baixarCsv()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16v16H4z" />
+            <path d="M4 10h16M10 10v10" />
+          </svg>
+          <span>
+            <strong>CSV</strong>
+            <small>Dados brutos, para abrir em planilha</small>
+          </span>
+        </button>
+      </div>
+    </app-modal>
   }
 </section>

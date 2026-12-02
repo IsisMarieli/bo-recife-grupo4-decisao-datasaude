@@ -2,7 +2,10 @@
   <h2>Indicadores de Saúde — {{ municipioNome }}</h2>
 
   @if (carregando) {
-    <p>Carregando indicadores...</p>
+    <div class="carregando">
+      <span class="carregando-spinner"></span>
+      Carregando indicadores...
+    </div>
   }
 
   @if (erro) {
@@ -12,7 +15,11 @@
   }
 
   @if (!carregando && !erro && indicadores.length === 0) {
-    <p>Nenhum indicador disponível para este município no momento.</p>
+    <app-empty-state
+      type="no-data"
+      title="Nenhum indicador encontrado"
+      [description]="'Não há indicadores cadastrados para ' + municipioNome + ' no momento.'"
+    />
   }
 
   @if (!carregando && !erro && indicadores.length > 0) {
@@ -20,9 +27,9 @@
       @for (indicador of indicadores; track indicador.id) {
         <article class="cartao">
           <header>
-            <h3>{{ indicador.nome }}</h3>
+            <h3 [title]="indicador.nome">{{ indicador.nome }}</h3>
             @if (indicador.categoria) {
-              <span class="categoria">{{ indicador.categoria }}</span>
+              <span class="categoria" [title]="indicador.categoria">{{ indicador.categoria }}</span>
             }
           </header>
 

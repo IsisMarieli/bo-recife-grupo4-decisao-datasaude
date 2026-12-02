@@ -12,13 +12,14 @@ import {
 } from '@angular/core';
 import { Chart } from 'chart.js/auto';
 
-import { IndicadorService } from './indicador.service';
-import { Indicador } from './models/indicador';
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
+import { IndicadorService } from '../indicador.service';
+import { Indicador } from '../models/indicador';
 
 @Component({
   selector: 'app-indicadores',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, EmptyStateComponent],
   templateUrl: './indicadores.component.html',
   styleUrl: './indicadores.component.css',
 })

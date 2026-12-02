@@ -1,10 +1,77 @@
 <section class="pagina">
-  <h2>Indicadores de Saúde</h2>
-  <p class="subtitulo">Indicadores organizados por fonte do DATASUS, com série histórica por período.</p>
+  <div class="cabecalho-pagina">
+    @if (catalogoIndicadores.length > 0) {
+      <p class="trilha">
+        <span class="bolinha-trilha"></span>{{ catalogoIndicadores.length }} indicadores · bases do DATASUS
+      </p>
+    }
 
-  @if (carregando) {
-    <p>Carregando municípios...</p>
-  }
+    <div class="titulo-linha">
+      <div class="titulo-texto">
+        <h2>Indicadores de Saúde</h2>
+        <p class="subtitulo">
+          Acompanhe a série histórica dos indicadores por município, organizados por fonte do DATASUS.
+        </p>
+      </div>
+
+      <button type="button" class="botao-comparar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h4l2-7 4 14 2-7h6" />
+        </svg>
+        Comparar municípios
+      </button>
+    </div>
+
+    <div class="faixa-filtros">
+      <div class="campo-busca-wrapper" [class.aberto]="buscaAberta">
+        <svg class="icone-busca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          class="campo-busca"
+          placeholder="Buscar município ou Região de Saúde"
+          [value]="textoBusca"
+          (input)="aoDigitar($any($event.target).value)"
+          (focus)="abrirBusca()"
+          (blur)="fecharBusca()"
+        />
+
+        @if (buscaAberta) {
+          <div class="resultados-busca">
+            @if (resultadosBusca.length === 0) {
+              <p class="sem-resultados">Nenhum município encontrado.</p>
+            }
+            @for (municipio of resultadosBusca; track municipio.id) {
+              <button type="button" class="resultado-busca" (mousedown)="selecionar(municipio)">
+                <strong [title]="municipio.nome">{{ municipio.nome }}</strong>
+                <span [title]="municipio.regiao_saude?.nome ?? '—'">{{ municipio.regiao_saude?.nome ?? '—' }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <app-dropdown
+        [opcoes]="opcoesRegiao"
+        [valor]="regiaoSelecionada"
+        rotuloPadrao="Todas as Regiões de Saúde"
+        (valorChange)="aoMudarRegiao($event)"
+      />
+
+      <app-dropdown
+        [opcoes]="opcoesCategoria"
+        [valor]="categoriaSelecionada"
+        rotuloPadrao="Todas as categorias"
+        (valorChange)="aoMudarCategoria($event)"
+      />
+
+      @if (filtrosAtivos) {
+        <button type="button" class="botao-limpar-filtros" (click)="limparFiltros()">Limpar filtros</button>
+      }
+    </div>
+  </div>
 
   @if (erro) {
     <p class="erro">
@@ -12,26 +79,91 @@
     </p>
   }
 
-  @if (!carregando && !erro) {
-    <label class="seletor">
-      Município:
-      <select (change)="selecionar($any($event.target).value)">
-        <option value="" [selected]="!municipioSelecionado">Selecione um município...</option>
-        @for (municipio of municipios; track municipio.id) {
-          <option [value]="municipio.id" [selected]="municipioSelecionado?.id === municipio.id">
-            {{ municipio.nome }}
-          </option>
-        }
-      </select>
-    </label>
+  @if (!erro && categorias.length > 0) {
+    <div class="cartoes-categoria">
+      @for (categoria of categorias; track categoria.chave) {
+        <div class="cartao-categoria">
+          <h3>{{ categoria.titulo }}</h3>
+          @if (categoria.indicadores.length === 0) {
+            <p class="categoria-vazia">Nenhum indicador cadastrado nesta categoria ainda.</p>
+          }
+          @for (indicador of categoria.indicadores; track indicador.id) {
+            <div class="linha-indicador">
+              <span [title]="indicador.nome">{{ indicador.nome }}</span>
+              <svg class="seta-indicador" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 17 9 11 13 15 21 6" />
+                <polyline points="15 6 21 6 21 12" />
+              </svg>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
 
+  @if (!erro) {
     @if (municipioSelecionado) {
       <app-indicadores
         [municipioId]="municipioSelecionado.id"
         [municipioNome]="municipioSelecionado.nome"
       />
     } @else {
-      <p>Selecione um município para consultar seus indicadores de saúde.</p>
+      <app-empty-state
+        type="initial"
+        title="Selecione um município para começar"
+        description="Busque pelo nome do município ou escolha uma Região de Saúde acima para ver a série histórica dos indicadores."
+      />
     }
   }
+
+  <div class="cartoes-atalho">
+    <div class="cartao-atalho">
+      <span class="cartao-atalho-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      </span>
+      <div class="cartao-atalho-texto">
+        <strong>Relacionar ocorrência e cobertura</strong>
+        <span>Compare arboviroses e cobertura de atenção básica por município.</span>
+      </div>
+      <svg class="cartao-atalho-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </div>
+
+    <div class="cartao-atalho">
+      <span class="cartao-atalho-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3 17 9 11 13 15 21 6" />
+          <polyline points="15 6 21 6 21 12" />
+        </svg>
+      </span>
+      <div class="cartao-atalho-texto">
+        <strong>Análise de Sazonalidade</strong>
+        <span>Visualize curvas temporais dos indicadores ao longo dos períodos disponíveis.</span>
+      </div>
+      <svg class="cartao-atalho-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </div>
+
+    <div class="cartao-atalho">
+      <span class="cartao-atalho-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 3v3h8V3M8 11h8M8 15h5" />
+        </svg>
+      </span>
+      <div class="cartao-atalho-texto">
+        <strong>Exportar Relatório Técnico</strong>
+        <span>Baixe a base completa de indicadores consolidados (CSV/XLSX).</span>
+      </div>
+      <svg class="cartao-atalho-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </div>
+  </div>
 </section>

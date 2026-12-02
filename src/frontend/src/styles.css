@@ -40,3 +40,63 @@ body {
   font-family: var(--fonte-interface);
   color: var(--cor-texto-interface);
 }
+
+/* Foco por teclado é mantido apenas na navegação por abas (tabs) do menu
+   principal — ver `nav a:focus-visible` em app.component.css. Os demais
+   elementos interativos (inputs, botões, selects, cards) não exibem anel
+   de foco neste sistema. */
+
+/* Scrollbars */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-mapa-neutro) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--cor-mapa-neutro);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cor-texto-auxiliar);
+}
+
+/* Carregamento — usado nos 3 estados (carregando / vazio inicial / sem
+   dados) das telas que dependem de filtros ou requisições. */
+.carregando {
+  flex: 1 1 0;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem 1.5rem;
+  color: var(--cor-texto-auxiliar);
+  font-size: 0.8125rem;
+}
+
+.carregando-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--cor-mapa-neutro);
+  border-top-color: var(--cor-acao-principal);
+  animation: girar-spinner 0.7s linear infinite;
+}
+
+@keyframes girar-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}

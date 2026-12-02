@@ -42,6 +42,9 @@
             <path d="M8 3v3h8V3M8 11h8M8 15h5" />
           </svg>
           Priorização
+          @if (alertasAtivos > 0) {
+            <span class="nav-badge">{{ alertasAtivos }}</span>
+          }
         </a>
       </nav>
 
@@ -113,4 +116,6 @@
       <router-outlet />
     </main>
   </div>
+
+  <app-toast />
 </div>

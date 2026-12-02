@@ -5,11 +5,12 @@ import { forkJoin } from 'rxjs';
 import { AlertaService } from './alerta.service';
 import { FonteService } from './fonte.service';
 import { StatusService } from './status.service';
+import { ToastComponent } from './toast/toast.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, ToastComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })

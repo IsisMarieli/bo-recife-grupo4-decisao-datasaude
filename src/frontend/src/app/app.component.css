@@ -5,7 +5,8 @@
 
 .app {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .sidebar {
@@ -88,6 +89,21 @@ nav a {
   font-weight: 600;
 }
 
+.nav-badge {
+  margin-left: auto;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--cor-destaque-vermelho);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
 .nav-icone {
   flex-shrink: 0;
   width: 1.1rem;
@@ -97,6 +113,15 @@ nav a {
 nav a:hover {
   background: rgba(150, 247, 228, 0.08);
   color: #ffffff;
+}
+
+/* Única navegação por foco mantida no sistema: as abas (tabs) do menu
+   principal. Os demais elementos interativos não exibem anel de foco
+   (ver styles.css). */
+nav a:focus-visible {
+  outline: 2px solid var(--cor-destaque-sidebar);
+  outline-offset: -2px;
+  border-radius: 999px;
 }
 
 nav a.ativo {
@@ -231,8 +256,10 @@ nav a.ativo {
 .principal {
   flex: 1;
   min-width: 0;
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .cabecalho {
@@ -313,8 +340,32 @@ nav a.ativo {
 .conteudo {
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem 2rem;
   background: var(--cor-fundo);
+  overflow: hidden;
+}
+
+.conteudo router-outlet {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .app {
+    height: auto;
+    overflow: visible;
+  }
+
+  .principal {
+    height: auto;
+    overflow: visible;
+  }
+
+  .conteudo {
+    overflow: visible;
+  }
 }
 
 @media (max-width: 720px) {

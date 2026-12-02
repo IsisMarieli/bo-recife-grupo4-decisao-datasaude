@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
 
-import { IndicadoresPageComponent } from './indicadores-page.component';
-import { MapaDeNecessidadesComponent } from './mapa-de-necessidades.component';
-import { PriorizacaoComponent } from './priorizacao.component';
-import { VisaoGeralComponent } from './visao-geral.component';
+import { IndicadoresPageComponent } from './indicadores/indicadores-page.component';
+import { MapaDeNecessidadesComponent } from './mapa-de-necessidades/mapa-de-necessidades.component';
+import { PriorizacaoComponent } from './priorizacao/priorizacao.component';
+import { VisaoGeralComponent } from './visao-geral/visao-geral.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'visao-geral', pathMatch: 'full' },

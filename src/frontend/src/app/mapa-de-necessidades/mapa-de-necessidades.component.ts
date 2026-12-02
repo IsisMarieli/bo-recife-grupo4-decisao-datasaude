@@ -1,24 +1,35 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
-import { MapaMunicipiosComponent } from './mapa-municipios.component';
-import { Municipio } from './models/municipio';
-import { MunicipioService } from './municipio.service';
-import { rotuloPrioridade } from './prioridade';
+import { OpcaoDropdown, DropdownComponent } from '../dropdown/dropdown.component';
+import { MapaMunicipiosComponent } from '../mapa-municipios/mapa-municipios.component';
+import { Municipio } from '../models/municipio';
+import { MunicipioService } from '../municipio.service';
 
 @Component({
   selector: 'app-mapa-de-necessidades',
   standalone: true,
-  imports: [CommonModule, RouterLink, MapaMunicipiosComponent],
+  imports: [CommonModule, MapaMunicipiosComponent, DropdownComponent],
   templateUrl: './mapa-de-necessidades.component.html',
   styleUrl: './mapa-de-necessidades.component.css',
 })
 export class MapaDeNecessidadesComponent implements OnInit {
   municipios: Municipio[] = [];
-  carregando = true;
   erro = false;
-  readonly rotuloPrioridade = rotuloPrioridade;
+  regiaoSelecionada: string | null = null;
+  nivelSelecionado: string | null = null;
+  ocultarSemDados = false;
+
+  readonly opcoesNivel: OpcaoDropdown[] = [
+    { valor: 'alta', rotulo: 'Alta' },
+    { valor: 'media', rotulo: 'Média' },
+    { valor: 'baixa', rotulo: 'Baixa' },
+  ];
+
+  readonly opcoesCamada: OpcaoDropdown<boolean>[] = [
+    { valor: false, rotulo: 'Mostrar todos os municípios' },
+    { valor: true, rotulo: 'Ocultar municípios sem dados' },
+  ];
 
   constructor(private readonly municipioService: MunicipioService) {}
 
@@ -26,12 +37,44 @@ export class MapaDeNecessidadesComponent implements OnInit {
     this.municipioService.listar().subscribe({
       next: (municipios) => {
         this.municipios = municipios;
-        this.carregando = false;
       },
       error: () => {
         this.erro = true;
-        this.carregando = false;
       },
     });
+  }
+
+  get opcoesRegiao(): OpcaoDropdown[] {
+    const nomes = new Set<string>();
+    for (const municipio of this.municipios) {
+      if (municipio.regiao_saude?.nome) {
+        nomes.add(municipio.regiao_saude.nome);
+      }
+    }
+    return Array.from(nomes)
+      .sort((a, b) => a.localeCompare(b))
+      .map((nome) => ({ valor: nome, rotulo: nome }));
+  }
+
+  aoMudarRegiao(valor: string | null): void {
+    this.regiaoSelecionada = valor;
+  }
+
+  aoMudarNivel(valor: string | null): void {
+    this.nivelSelecionado = valor;
+  }
+
+  aoMudarCamada(valor: boolean | null): void {
+    this.ocultarSemDados = valor ?? false;
+  }
+
+  get filtrosAtivos(): boolean {
+    return !!this.regiaoSelecionada || !!this.nivelSelecionado || this.ocultarSemDados;
+  }
+
+  limparFiltros(): void {
+    this.regiaoSelecionada = null;
+    this.nivelSelecionado = null;
+    this.ocultarSemDados = false;
   }
 }

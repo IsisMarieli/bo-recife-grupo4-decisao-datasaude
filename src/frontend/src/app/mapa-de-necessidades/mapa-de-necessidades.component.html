@@ -1,12 +1,49 @@
 <section class="pagina">
-  <h2>Mapa de Necessidades</h2>
-  <p class="subtitulo">
-    Município de referência: Recife, com os demais municípios de Pernambuco para comparação.
-  </p>
-  <p class="aviso">
-    Os dados de indicadores e a classificação de prioridade exibidos são demonstrativos.
-    Municípios sem dados aparecem em cinza no mapa.
-  </p>
+  <div class="cabecalho-pagina">
+    <p class="trilha"><span class="bolinha-trilha"></span>Pernambuco · 185 municípios</p>
+    <div class="titulo-linha">
+      <div class="titulo-texto">
+        <h2>Necessidades no território</h2>
+        <p class="subtitulo">
+          Veja onde a incidência de arboviroses e a ocupação de leitos elevam a prioridade de
+          atenção nos municípios de Pernambuco.
+        </p>
+      </div>
+
+      <div class="faixa-filtros">
+        <app-dropdown
+          [opcoes]="opcoesRegiao"
+          [valor]="regiaoSelecionada"
+          rotuloPadrao="Região de Saúde"
+          (valorChange)="aoMudarRegiao($event)"
+        />
+
+        <app-dropdown
+          [opcoes]="opcoesNivel"
+          [valor]="nivelSelecionado"
+          rotuloPadrao="Nível de Prioridade"
+          (valorChange)="aoMudarNivel($event)"
+        />
+
+        <app-dropdown
+          [opcoes]="opcoesCamada"
+          [valor]="ocultarSemDados"
+          [permitirLimpar]="false"
+          rotuloPadrao="Escolher Camadas"
+          (valorChange)="aoMudarCamada($event)"
+        />
+
+        @if (filtrosAtivos) {
+          <button type="button" class="botao-limpar-filtros" (click)="limparFiltros()">Limpar filtros</button>
+        }
+      </div>
+    </div>
+
+    <p class="aviso">
+      Os dados de indicadores e a classificação de prioridade exibidos são demonstrativos.
+      Municípios sem dados aparecem em cinza no mapa.
+    </p>
+  </div>
 
   @if (erro) {
     <p class="erro">
@@ -16,56 +53,78 @@
 
   @if (!erro) {
     <div class="mapa-card">
-      <div class="mapa">
-        <app-mapa-municipios />
+      <div class="mapa-card-cabecalho">
+        <h3>Municípios de Pernambuco em Destaque</h3>
       </div>
-      <div class="legenda">
-        <span><i class="ponto" style="background:#B00020"></i>Alta</span>
-        <span><i class="ponto" style="background:#9A6400"></i>Média</span>
-        <span><i class="ponto" style="background:#1A7A38"></i>Baixa</span>
-        <span><i class="ponto" style="background:#CBD5E1"></i>Sem dados</span>
+      <div class="mapa">
+        <app-mapa-municipios
+          [regiaoFiltro]="regiaoSelecionada"
+          [nivelFiltro]="nivelSelecionado"
+          [ocultarSemDados]="ocultarSemDados"
+        />
+      </div>
+      <div class="mapa-rodape">
+        <div class="legenda">
+          <span><i class="ponto" style="background:#B00020"></i>Alta</span>
+          <span><i class="ponto" style="background:#9A6400"></i>Média</span>
+          <span><i class="ponto" style="background:#1A7A38"></i>Baixa</span>
+          @if (!ocultarSemDados) {
+            <span><i class="ponto" style="background:#CBD5E1"></i>Sem dados</span>
+          }
+        </div>
+        <span class="fonte-mapa">Fonte: IBGE (malha municipal)</span>
       </div>
     </div>
   }
 
-  @if (carregando) {
-    <p>Carregando municípios...</p>
-  }
+  <div class="cartoes-atalho">
+    <div class="cartao-atalho">
+      <span class="cartao-atalho-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      </span>
+      <div class="cartao-atalho-texto">
+        <strong>Análise Regional Detalhada</strong>
+        <span>Acessar painéis aprofundados por Região de Saúde.</span>
+      </div>
+      <svg class="cartao-atalho-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </div>
 
-  @if (!carregando && !erro) {
-    <table>
-      <thead>
-        <tr>
-          <th>Município</th>
-          <th>Região de Saúde</th>
-          <th>População</th>
-          <th>Prioridade</th>
-          <th>Pontuação</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (municipio of municipios; track municipio.id) {
-          <tr>
-            <td>{{ municipio.nome }}</td>
-            <td>{{ municipio.regiao_saude?.nome ?? '—' }}</td>
-            <td>{{ municipio.populacao ?? '—' }}</td>
-            <td>
-              @if (municipio.prioridade) {
-                <span class="selo" [class]="'selo-' + municipio.prioridade.nivel">
-                  {{ municipio.prioridade.nivel }}
-                </span>
-              } @else {
-                <span>sem dados</span>
-              }
-            </td>
-            <td>{{ municipio.prioridade?.pontuacao ?? '—' }}</td>
-            <td>
-              <a [routerLink]="['/indicadores', municipio.id]">Ver indicadores</a>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  }
+    <div class="cartao-atalho">
+      <span class="cartao-atalho-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3 17 9 11 13 15 21 6" />
+          <polyline points="15 6 21 6 21 12" />
+        </svg>
+      </span>
+      <div class="cartao-atalho-texto">
+        <strong>Relatório de Comparação</strong>
+        <span>Selecione municípios para um comparativo direto de indicadores.</span>
+      </div>
+      <svg class="cartao-atalho-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </div>
+
+    <div class="cartao-atalho">
+      <span class="cartao-atalho-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 3v3h8V3M8 11h8M8 15h5" />
+        </svg>
+      </span>
+      <div class="cartao-atalho-texto">
+        <strong>Definir Metas Prioritárias</strong>
+        <span>Estabelecer metas regionais para os municípios mais críticos.</span>
+      </div>
+      <svg class="cartao-atalho-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </div>
+  </div>
 </section>

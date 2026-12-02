@@ -43,10 +43,10 @@ PROBLEMA ➔ EVIDÊNCIA ➔ SOLUÇÃO ➔ IMPLEMENTAÇÃO ➔ TESTE ➔ RESULTAD
 ## Problema
 
 - **Qual é o problema?**  
-  O principal desafio identificado no Recife não é a falta de dados de saúde, mas sim a sua fragmentação em diferentes fontes, formatos e níveis de detalhamento, o que impede a obtenção de uma visão integrada e territorialmente contextualizada. Como consequência dessa dispersão, a capacidade dos gestores de cruzar informações, identificar padrões, acompanhar indicadores e utilizar evidências para otimizar o planejamento, a priorização de ações e a alocação de recursos públicos fica comprometida.
+  O principal desafio identificado em Pernambuco não é a falta de dados de saúde, mas sim a sua fragmentação em diferentes fontes, formatos e níveis de detalhamento, o que impede a obtenção de uma visão integrada e territorialmente contextualizada. Como consequência dessa dispersão, a capacidade dos gestores de cruzar informações, identificar padrões, acompanhar indicadores e utilizar evidências para otimizar o planejamento, a priorização de ações e a alocação de recursos públicos fica comprometida.
 
 - **Quem é afetado?**  
-  Gestores públicos e tomadores de decisão, profissionais de saúde da ponta (médicos, enfermeiros, agentes comunitários), a população (usuários do SUS no Recife) e pesquisadores (acadêmicos e analistas de dados).
+  Gestores públicos e tomadores de decisão, profissionais de saúde da ponta (médicos, enfermeiros, agentes comunitários), a população (usuários do SUS em Pernambuco) e pesquisadores (acadêmicos e analistas de dados).
 
 - **Por que o problema acontece?**  
   Devido à fragmentação e despadronização dos dados gerados por diferentes órgãos, secretarias ou departamentos.
@@ -57,7 +57,7 @@ PROBLEMA ➔ EVIDÊNCIA ➔ SOLUÇÃO ➔ IMPLEMENTAÇÃO ➔ TESTE ➔ RESULTAD
 - **Qual parte do problema será atacada?**  
   - **Heterogeneidade (Despadronização):** Criação de regras e nomenclaturas comuns para que bases de dados de diferentes fontes "conversem" entre si.
   - **Esforço operacional manual (Automação):** Substituição de planilhas isoladas por fluxos automatizados de integração de dados.
-  - **Isolamento territorial (Contextualização geográfica):** Consolidação de um padrão georreferenciado único em Pernambuco e no Recife, permitindo cruzar saúde, habitação e assistência social de forma visual e espacial.
+  - **Isolamento territorial (Contextualização geográfica):** Consolidação de um padrão georreferenciado único para os municípios de Pernambuco, permitindo cruzar saúde, habitação e assistência social de forma visual e espacial.
 
 ---
 
@@ -98,7 +98,7 @@ O **Saúde Estratégica** é um painel digital integrado de inteligência e apoi
 | Etapa | Pergunta central | Resultado |
 | --- | --- | --- |
 | **Escolha do BO** | Qual problema real queremos resolver? | BO selecionado: *Limitação de acesso a dados estratégicos do território para tomadas de decisão em saúde*. |
-| **Investigação** | Por que esse problema existe e quem é afetado? | Diagnóstico detalhado da fragmentação de bases do DATASUS e impactos diretos sobre gestores e equipes de saúde em Recife. |
+| **Investigação** | Por que esse problema existe e quem é afetado? | Diagnóstico detalhado da fragmentação de bases do DATASUS e impactos diretos sobre gestores e equipes de saúde em Pernambuco. |
 | **1ª Avaliação** | O que propomos e por que funcionaria? | Projeto da solução estruturado (Arquitetura em três camadas, protótipo no Figma e documentação completa na pasta `docs/`). |
 | **Desenvolvimento** | Como transformar a proposta em software? | MVP em construção utilizando Angular no frontend, FastAPI no backend e PostgreSQL. |
 | **Testes** | A solução realmente atende ao problema? | Simulações de cenários reais de gestão pública e validação da precisão dos indicadores e mapas. |

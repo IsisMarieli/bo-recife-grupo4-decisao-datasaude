@@ -1,0 +1,66 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.empty-state {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.empty-state-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.15rem;
+  opacity: 0.9;
+}
+
+.empty-state-icone ::ng-deep svg {
+  width: 56px;
+  height: 56px;
+}
+
+.empty-state-titulo {
+  margin: 0;
+  font-family: var(--fonte-titulos);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  color: var(--cor-titulo);
+}
+
+.empty-state-descricao {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--cor-texto-auxiliar);
+}
+
+/* Abaixo de 960px as telas revertem para fluxo/scroll natural (ver
+   app.component.css e as telas); aqui o EmptyState acompanha o mesmo
+   corte, senão fica preso a 0px dentro de um contêiner de altura automática. */
+@media (max-width: 960px) {
+  :host {
+    flex: none;
+    min-height: 140px;
+    overflow: visible;
+  }
+
+  .empty-state {
+    overflow-y: visible;
+  }
+}

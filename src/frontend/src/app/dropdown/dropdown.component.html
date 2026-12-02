@@ -1,0 +1,49 @@
+<button
+  type="button"
+  class="dropdown-gatilho"
+  [class.selecionado]="valor !== null"
+  (click)="alternar()"
+  aria-haspopup="listbox"
+  [attr.aria-expanded]="aberto"
+>
+  @if (icone === 'localizacao') {
+    <svg class="dropdown-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 21s-7-5.33-7-11a7 7 0 1 1 14 0c0 5.67-7 11-7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  } @else if (icone === 'calendario') {
+    <svg class="dropdown-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="4.5" width="18" height="16" rx="2" />
+      <path d="M3 9.5h18M8 3v3M16 3v3" />
+    </svg>
+  }
+  <span class="dropdown-rotulo" [title]="rotuloSelecionado">{{ rotuloSelecionado }}</span>
+  <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </svg>
+</button>
+
+@if (aberto) {
+  <div class="dropdown-painel" role="listbox">
+    @if (permitirLimpar && valor !== null) {
+      <button type="button" class="dropdown-opcao dropdown-opcao-limpar" (click)="limpar()">
+        Limpar seleção
+      </button>
+    }
+    @for (opcao of opcoes; track opcao.valor) {
+      <button
+        type="button"
+        class="dropdown-opcao"
+        [class.selecionada]="opcao.valor === valor"
+        [class.desabilitada]="opcao.desabilitado"
+        [disabled]="!!opcao.desabilitado"
+        role="option"
+        [attr.aria-selected]="opcao.valor === valor"
+        [title]="opcao.rotulo"
+        (click)="selecionar(opcao)"
+      >
+        {{ opcao.rotulo }}
+      </button>
+    }
+  </div>
+}

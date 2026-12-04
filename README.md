@@ -86,7 +86,7 @@ O **Saúde Estratégica** é um painel digital integrado de inteligência e apoi
 
 | Camada | Tecnologia | Justificativa |
 |---|---|---|
-| Front-end | Angular + TypeScript / React | Organização de painéis complexos e componentes reutilizáveis. |
+| Front-end | Angular + TypeScript | Organização de painéis complexos e componentes reutilizáveis. |
 | Back-end | FastAPI (Python) | Desenvolvimento ágil, documentação automática e integração direta com Pandas. |
 | Banco de dados | PostgreSQL | Adequado para dados tabulares agregados e consultas relacionais por território. |
 | Tratamento de dados | Python, Pandas, NumPy | Eficiência na limpeza e agregação das bases públicas. |
@@ -120,10 +120,12 @@ code .
 
 ## Como executar o projeto
 
-> Escopo inicial da AV2: backend (API + banco) e um fluxo mínimo do frontend
-> (lista de municípios com a classificação de prioridade), com dados
-> demonstrativos. Mapa interativo, demais painéis e a integração real com o
-> DATASUS ainda estão em desenvolvimento — ver [src/README.md](src/README.md).
+> As quatro áreas do MVP (Visão Geral, Mapa de Necessidades, Indicadores de
+> Saúde e Priorização) estão implementadas e navegáveis de ponta a ponta —
+> ver [src/README.md](src/README.md) para a descrição de cada uma. Os dados
+> de indicadores exibidos continuam **demonstrativos**: a integração real
+> com as bases do DATASUS ainda não foi implementada (ver
+> [data/README.md](data/README.md)).
 
 ### Opção 1 — Docker Compose (recomendado: sobe tudo de uma vez)
 
@@ -166,3 +168,13 @@ cd src/frontend
 npm install
 npm start   # ng serve — abre em http://localhost:4200
 ```
+
+---
+
+## Testes
+
+O projeto tem testes automatizados em quatro camadas — backend, frontend,
+ponta a ponta (E2E) e desempenho. Instruções de execução de cada um estão em
+[tests/README.md](tests/README.md); os resultados obtidos e o mapeamento com
+os critérios de aceite (CA09–CA18) estão registrados em
+[docs/08-testes-e-validacao.md](docs/08-testes-e-validacao.md).

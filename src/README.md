@@ -6,7 +6,7 @@ Todo o **código-fonte do MVP** deverá ficar dentro desta pasta.
 
 ## Organização
 
-**Não existe uma estrutura tecnológica obrigatória.** A organização depende das tecnologias escolhidas em [06-arquitetura-e-tecnologias.md](../docs/06-arquitetura-e-tecnologias.md).
+**Não existe uma estrutura tecnológica obrigatória.** A organização depende das tecnologias escolhidas em [05-arquitetura-e-tecnologias.md](../docs/05-arquitetura-e-tecnologias.md).
 
 Os exemplos abaixo são **apenas ilustrativos**:
 
@@ -61,50 +61,55 @@ src/
 │       └── seed.py        # popula o banco com dados de referência/demonstrativos
 └── frontend/       # Aplicação Angular (standalone components) com roteamento
     └── src/app/
-        ├── app.component.*                  # casca: cabeçalho, menu das 4 telas e <router-outlet>
-        ├── app.routes.ts                    # rotas: visao-geral, mapa-de-necessidades, indicadores(/:id), priorizacao
-        ├── visao-geral.component.*          # tela 1 — cartões de macroindicadores + alertas da semana
-        ├── mapa-de-necessidades.component.* # tela 2 — mapa interativo (Leaflet) + lista de municípios
-        ├── indicadores-page.component.*     # tela 3 — seletor de município + painel de indicadores
-        ├── indicadores.component.*          # painel de indicadores (gráficos Chart.js), usado pela tela 3
-        ├── priorizacao.component.*          # tela 4 — placeholder (ainda não implementada)
-        ├── prioridade.ts                    # cores/rótulos de prioridade (compartilhado entre telas)
-        ├── municipio.service.ts             # chamadas HTTP à API (municípios)
-        ├── indicador.service.ts             # chamadas HTTP à API (indicadores)
-        ├── alerta.service.ts                # chamadas HTTP à API (alertas)
-        └── models/                          # tipos TypeScript equivalentes aos schemas da API
+        ├── app.component.*          # casca: sidebar, cabeçalho, notificações e <router-outlet>
+        ├── app.routes.ts            # rotas: visao-geral, mapa-de-necessidades, indicadores(/:id), priorizacao
+        ├── erro.interceptor.ts      # captura qualquer erro de API e dispara toast (CA14)
+        ├── visao-geral/             # tela 1 — cartões de indicadores, mapa compacto e exportação de relatório
+        ├── mapa-de-necessidades/    # tela 2 — mapa interativo (Leaflet) e filtros de região/nível/camadas
+        ├── mapa-municipios/         # widget de mapa compartilhado pelas telas 1 e 2
+        ├── indicadores/             # tela 3 — busca de município + painel de gráficos (Chart.js)
+        ├── priorizacao/             # tela 4 — quadro kanban (Pendentes/Em Análise/Concluídas), arrastar-e-soltar
+        ├── dropdown/, modal/, toast/, empty-state/   # componentes de UI compartilhados entre as telas
+        ├── relatorio-pdf.ts         # geração do relatório mensal em PDF (jsPDF, import sob demanda)
+        ├── prioridade.ts            # cores/rótulos de prioridade (compartilhado entre telas)
+        ├── *.service.ts             # chamadas HTTP à API (municípios, indicadores, alertas, fontes, status)
+        └── models/                  # tipos TypeScript equivalentes aos schemas da API
 
 public/pe-municipios.geojson  # malha dos 185 municípios de PE (IBGE), servida como asset estático
 ```
 
-**Status atual (escopo inicial da AV2):** a API expõe os endpoints de
-`/municipios`, `/municipios/{id}/indicadores`, `/alertas`, `/comparar` e
-`/regiao-padrao-demo` descritos em `docs/05`, com dados de 7 municípios de
-Pernambuco inseridos pelo script de seed — ver
-[data/README.md](../data/README.md) para a origem e o caráter demonstrativo
-desses dados.
+**Status atual:** as quatro áreas planejadas (RF19) estão implementadas e
+navegáveis de ponta a ponta:
 
-O frontend já está organizado nas quatro áreas planejadas (RF19), com
-navegação entre elas pelo menu superior:
-
-1. **Visão Geral** (tela inicial) — cartões de macroindicadores (municípios
-   monitorados, prioridade alta/média, alertas ativos) e a lista de
-   alertas da semana (`GET /alertas`).
+1. **Visão Geral** — cartões de indicadores (municípios monitorados,
+   prioridade alta, alertas ativos, população), mapa compacto com destaque
+   da região em foco, variação dos indicadores no período e exportação do
+   resumo mensal (CSV ou PDF).
 2. **Mapa de Necessidades** — mapa cartográfico interativo (Leaflet) dos
-   185 municípios de Pernambuco, usando a malha GeoJSON do IBGE
-   (`public/pe-municipios.geojson`, qualidade "mínima" para manter o
-   arquivo leve). Os 7 municípios com dados aparecem coloridos pelo nível
-   de prioridade e são clicáveis (levam para os indicadores do
-   município); os demais aparecem em cinza ("sem dados"), conforme RF17.
-   A lista em tabela é mantida abaixo do mapa como alternativa acessível.
-3. **Indicadores de Saúde** — seletor de município (ou acesso direto vindo
-   do Mapa de Necessidades) e o painel com gráfico de tendência (Chart.js)
-   por indicador, fonte, data de atualização e aviso de dado demonstrativo.
-4. **Priorização** — tela de navegação já existe, mas o conteúdo (fluxo
-   Pendentes/Em Análise/Concluídas) ainda não foi implementado.
+   185 municípios de Pernambuco, com filtros de Região de Saúde, Nível de
+   Prioridade e camadas (ocultar/mostrar municípios sem dados); ao
+   selecionar uma região, o mapa reenquadra e destaca a região ativa.
+   Municípios sem dado aparecem em cinza, conforme RF17.
+3. **Indicadores de Saúde** — busca por município ou Região de Saúde, e o
+   painel com gráfico de tendência (Chart.js) por indicador, categoria,
+   fonte, data de atualização e aviso de dado demonstrativo.
+4. **Priorização** — quadro kanban (Pendentes / Em Análise / Concluídas)
+   com arrastar-e-soltar, edição e exclusão com regras de negócio (item
+   concluído é travado como registro histórico, com opção de reabrir;
+   alerta de gravidade alta não pode ser excluído direto), persistido no
+   `localStorage` do navegador — a API ainda não tem endpoint de escrita.
 
-A ingestão real das bases do DATASUS (PySUS), que hoje é substituída pelo
-script de seed com dados demonstrativos, também ainda não foi implementada.
+A API expõe `GET /`, `/municipios`, `/municipios/{id}`,
+`/municipios/{id}/indicadores`, `/municipios/{id}/tendencias`, `/fontes`,
+`/indicadores/variacao`, `/alertas`, `/comparar` e `/regiao-padrao-demo`,
+com dados de 7 municípios de Pernambuco inseridos pelo script de seed — ver
+[data/README.md](../data/README.md) para a origem e o caráter demonstrativo
+desses dados. A ingestão real das bases do DATASUS (PySUS), que hoje é
+substituída pelo seed, ainda não foi implementada.
+
+Testes automatizados (backend, frontend, E2E e desempenho) estão descritos
+em [tests/README.md](../tests/README.md) e seus resultados em
+[docs/08-testes-e-validacao.md](../docs/08-testes-e-validacao.md).
 
 Instruções de instalação e execução estão no
 [README principal](../README.md#como-executar-o-projeto).

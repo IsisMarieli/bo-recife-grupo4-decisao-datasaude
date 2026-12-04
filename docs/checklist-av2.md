@@ -20,11 +20,11 @@
 
 ## Funcionalidades e testes
 
-- [ ] Funcionalidades essenciais implementadas
-- [ ] Testes realizados
-- [ ] Resultados dos testes registrados
-- [ ] Pelo menos três métricas avaliadas
-- [ ] Validação realizada
+- [x] Funcionalidades essenciais implementadas
+- [x] Testes realizados
+- [x] Resultados dos testes registrados
+- [x] Pelo menos três métricas avaliadas
+- [x] Validação realizada
 
 ## Resultados
 

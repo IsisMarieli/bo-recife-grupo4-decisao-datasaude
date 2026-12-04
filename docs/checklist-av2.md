@@ -9,9 +9,9 @@
 - [x] Código disponível em /src
 - [x] MVP funcional
 - [x] README atualizado
-- [ ] Instruções para instalação
-- [ ] Instruções para execução
-- [ ] Dependências documentadas
+- [x] Instruções para instalação
+- [x] Instruções para execução
+- [x] Dependências documentadas
 
 ## Dados
 

@@ -1,0 +1,12 @@
+{
+  "name": "saude-estrategica-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes E2E (ponta a ponta) da aplicação rodando localmente — navegam o app real em um Chrome headless e verificam os fluxos principais.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 *.test.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

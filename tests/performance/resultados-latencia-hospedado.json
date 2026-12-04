@@ -1,0 +1,102 @@
+{
+  "geradoEm": "2026-12-04T14:58:49.609Z",
+  "urlBase": "https://saude-estrategica-api.onrender.com",
+  "metaP95Ms": 3000,
+  "repeticoesPorConsulta": 20,
+  "resultados": [
+    {
+      "nome": "Status da API",
+      "rota": "/",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 241,
+      "p95_ms": 403,
+      "max_ms": 605,
+      "passouMeta": true
+    },
+    {
+      "nome": "Listar municípios",
+      "rota": "/municipios",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 409,
+      "p95_ms": 509,
+      "max_ms": 554,
+      "passouMeta": true
+    },
+    {
+      "nome": "Listar alertas",
+      "rota": "/alertas",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 399,
+      "p95_ms": 457,
+      "max_ms": 566,
+      "passouMeta": true
+    },
+    {
+      "nome": "Variação de indicadores (6 meses)",
+      "rota": "/indicadores/variacao?meses=6",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 369,
+      "p95_ms": 573,
+      "max_ms": 598,
+      "passouMeta": true
+    },
+    {
+      "nome": "Indicadores de um município (Recife)",
+      "rota": "/municipios/1/indicadores",
+      "erro": true,
+      "mensagens": [
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404"
+      ]
+    },
+    {
+      "nome": "Região padrão (demo)",
+      "rota": "/regiao-padrao-demo",
+      "erro": true,
+      "mensagens": [
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404",
+        "Error: HTTP 404"
+      ]
+    }
+  ]
+}

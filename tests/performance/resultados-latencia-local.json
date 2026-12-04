@@ -1,0 +1,68 @@
+{
+  "geradoEm": "2026-12-04T14:57:31.270Z",
+  "urlBase": "http://localhost:8000",
+  "metaP95Ms": 3000,
+  "repeticoesPorConsulta": 20,
+  "resultados": [
+    {
+      "nome": "Status da API",
+      "rota": "/",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 2,
+      "p95_ms": 4,
+      "max_ms": 8,
+      "passouMeta": true
+    },
+    {
+      "nome": "Listar municípios",
+      "rota": "/municipios",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 2,
+      "p95_ms": 7,
+      "max_ms": 8,
+      "passouMeta": true
+    },
+    {
+      "nome": "Listar alertas",
+      "rota": "/alertas",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 2,
+      "p95_ms": 2,
+      "max_ms": 2,
+      "passouMeta": true
+    },
+    {
+      "nome": "Variação de indicadores (6 meses)",
+      "rota": "/indicadores/variacao?meses=6",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 2,
+      "p95_ms": 3,
+      "max_ms": 3,
+      "passouMeta": true
+    },
+    {
+      "nome": "Indicadores de um município (Recife)",
+      "rota": "/municipios/1/indicadores",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 3,
+      "p95_ms": 4,
+      "max_ms": 4,
+      "passouMeta": true
+    },
+    {
+      "nome": "Região padrão (demo)",
+      "rota": "/regiao-padrao-demo",
+      "amostras": 20,
+      "falhas": 0,
+      "p50_ms": 2,
+      "p95_ms": 2,
+      "max_ms": 2,
+      "passouMeta": true
+    }
+  ]
+}

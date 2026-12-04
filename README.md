@@ -8,6 +8,8 @@ Este repositório foi criado a partir do modelo do Projeto Integrador da discipl
 
 🔗 Banco de Oportunidades: https://bancodeoportunidades.recife.pe.gov.br/
 
+🚀 Aplicação publicada: https://saude-estrategica-frontend.onrender.com
+
 ---
 
 ## Identificação da equipe

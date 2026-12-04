@@ -34,10 +34,10 @@
 
 ## Organização e entrega
 
-- [ ] Repositório organizado
-- [ ] Versão final identificada
+- [x] Repositório organizado
+- [x] Versão final identificada
 - [x] Nenhuma credencial ou dado sensível versionado
-- [ ] `ENTREGA.md` atualizado
+- [x] `ENTREGA.md` atualizado
 - [ ] Tag `v2.0-av2` criada e enviada ao GitHub
 
 ## Documentos relacionados

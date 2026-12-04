@@ -32,7 +32,7 @@
 
 - Repositório GitHub: https://github.com/IsisMarieli/bo-recife-grupo4-decisao-datasaude
 - Protótipo: https://www.figma.com/design/mvCQcRJgrMgIa3rI7rUfR0/PROT%C3%93TIPO---SA%C3%9ADE-ESTRAT%C3%89GICA?node-id=0-1&t=RWHbsqlqP49gj8mi-1
-- Aplicação publicada: não se aplica na AV1 (MVP será entregue na AV2)
+- Aplicação publicada: Frontend: https://saude-estrategica-frontend.onrender.com — Backend (API): https://saude-estrategica-api.onrender.com
 - Vídeo de demonstração, se solicitado: não solicitado até o momento
 
 ## Uso de ferramentas de IA

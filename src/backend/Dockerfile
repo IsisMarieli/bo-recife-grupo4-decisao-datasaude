@@ -10,4 +10,8 @@ COPY VERSION ./VERSION
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# O seed é idempotente (não faz nada se o banco já tiver dados — ver
+# app/seed.py), por isso é seguro rodar a cada início de container. Sem
+# isso, um deploy que builda só a partir deste Dockerfile (ex.: Render) nunca
+# popula o banco — só o docker-compose local fazia isso, via `command:`.
+CMD ["sh", "-c", "python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"]

@@ -1,13 +1,21 @@
+import os
 from pathlib import Path
 from typing import List, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import desc
 from sqlalchemy.orm import Session, joinedload
 
 from . import models, schemas
 from .database import Base, engine, get_db
+from .seed import seed as rodar_seed
+
+# Só configurada manualmente no provedor de hospedagem (nunca neste
+# repositório) — ver endpoint POST /admin/seed, usado quando o início
+# automático do container não roda o seed (ex.: start command do provedor
+# sobrescrevendo o CMD da imagem Docker).
+SEED_SECRET = os.getenv("SEED_SECRET")
 
 Base.metadata.create_all(bind=engine)
 
@@ -248,3 +256,25 @@ def regiao_padrao_demo(db: Session = Depends(get_db)):
     if not municipio:
         raise HTTPException(status_code=404, detail="Região padrão de demonstração não configurada.")
     return _com_prioridade(municipio)
+
+
+@app.post("/admin/seed", tags=["status"])
+def popular_dados_demonstrativos(x_seed_key: Optional[str] = Header(None), db: Session = Depends(get_db)):
+    """Gatilho manual do seed de dados demonstrativos (idempotente — reaproveita
+    a mesma função usada no início do container). Existe para os casos em que
+    o início automático do container não consegue rodar o seed (ex.: start
+    command configurado manualmente no provedor de hospedagem, sobrescrevendo
+    o CMD da imagem). Só funciona se a variável de ambiente SEED_SECRET
+    estiver configurada no servidor; sem ela, o endpoint fica indisponível."""
+    if not SEED_SECRET:
+        raise HTTPException(status_code=404, detail="Não encontrado.")
+    if x_seed_key != SEED_SECRET:
+        raise HTTPException(status_code=403, detail="Chave inválida.")
+
+    ja_tinha_dados = db.query(models.Municipio).first() is not None
+    rodar_seed(db)
+    return {
+        "executado": True,
+        "ja_tinha_dados": ja_tinha_dados,
+        "total_municipios_apos": db.query(models.Municipio).count(),
+    }

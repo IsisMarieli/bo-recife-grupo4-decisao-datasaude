@@ -15,8 +15,8 @@
 
 ## Dados
 
-- [ ] Banco de dados documentado
-- [ ] Dados documentados
+- [x] Banco de dados documentado
+- [x] Dados documentados
 
 ## Funcionalidades e testes
 

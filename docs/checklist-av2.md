@@ -6,9 +6,9 @@
 
 ## Código e execução
 
-- [ ] Código disponível em /src
-- [ ] MVP funcional
-- [ ] README atualizado
+- [x] Código disponível em /src
+- [x] MVP funcional
+- [x] README atualizado
 - [ ] Instruções para instalação
 - [ ] Instruções para execução
 - [ ] Dependências documentadas

@@ -35,6 +35,18 @@
 - Aplicação publicada: não se aplica na AV1 (MVP será entregue na AV2)
 - Vídeo de demonstração, se solicitado: não solicitado até o momento
 
+## Uso de ferramentas de IA
+
+Durante o desenvolvimento, foi utilizado o assistente de IA **Claude**
+(Anthropic) como apoio em três frentes:
+
+- **Inicialização do escopo inicial** — estruturação do backend (FastAPI),
+  do frontend (Angular) e do ambiente Docker Compose.
+- **Ajustes finos** — refinamento de interface, correção de bugs e criação
+  dos testes automatizados (backend, frontend, E2E e desempenho).
+- **Automação de commits** — organização e redação das mensagens de commit,
+  seguindo o padrão definido em [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Entrega AV1
 
 - Tag/Release: v1.0-av1

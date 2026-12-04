@@ -8,21 +8,34 @@ from sqlalchemy.pool import StaticPool
 load_dotenv()
 
 DATABASE_URL = os.getenv(
-    "DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/saude_estrategica"
+    "DATABASE_URL",
+    "postgresql://postgres:postgres@localhost:5432/saude_estrategica"
 )
 
-# SQLite só é usado nos testes automatizados (ver tests/backend/conftest.py);
-# em produção a conexão é sempre PostgreSQL via DATABASE_URL. StaticPool faz
-# todas as sessões reaproveitarem a mesma conexão física, evitando conflitos
-# de lock entre o seed e as chamadas feitas pelo TestClient.
-_engine_kwargs = (
-    {"connect_args": {"check_same_thread": False}, "poolclass": StaticPool}
-    if DATABASE_URL.startswith("sqlite")
-    else {}
-)
+if DATABASE_URL.startswith("sqlite"):
+    _engine_kwargs = {
+        "connect_args": {"check_same_thread": False},
+        "poolclass": StaticPool,
+    }
+else:
+    _engine_kwargs = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+        "pool_timeout": 30,
+        "connect_args": {
+            "sslmode": "require",
+            "connect_timeout": 10,
+        },
+    }
 
 engine = create_engine(DATABASE_URL, **_engine_kwargs)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine,
+)
+
 Base = declarative_base()
 
 

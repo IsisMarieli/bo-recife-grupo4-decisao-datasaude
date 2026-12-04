@@ -56,7 +56,7 @@ Durante o desenvolvimento, foi utilizado o assistente de IA **Claude**
 
 ## Entrega AV2
 
-- Tag/Release:
-- Data:
+- Tag/Release: v2.0-av2
+- Data: 04/12/2026
 
 > Tag esperada: `v2.0-av2`

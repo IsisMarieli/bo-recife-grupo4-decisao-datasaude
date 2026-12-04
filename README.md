@@ -180,3 +180,22 @@ ponta a ponta (E2E) e desempenho. Instruções de execução de cada um estão e
 [tests/README.md](tests/README.md); os resultados obtidos e o mapeamento com
 os critérios de aceite (CA09–CA18) estão registrados em
 [docs/08-testes-e-validacao.md](docs/08-testes-e-validacao.md).
+
+---
+
+## Versionamento das avaliações
+
+Cada avaliação (AV1, AV2) é corrigida a partir de uma tag específica do Git,
+não do estado atual do `main` — alterações feitas depois da tag não entram
+na correção daquela etapa.
+
+- Convenção de nomes: `v1.0-av1`, `v2.0-av2`.
+- Procedimento: com o checklist da etapa ([docs/checklist-av2.md](docs/checklist-av2.md))
+  completo, criar a tag a partir do commit final e enviá-la ao GitHub:
+
+```bash
+git tag v2.0-av2
+git push origin v2.0-av2
+```
+
+- Em seguida, preencher a tag e a data correspondentes no [ENTREGA.md](ENTREGA.md).

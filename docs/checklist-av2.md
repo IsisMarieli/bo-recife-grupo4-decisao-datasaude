@@ -38,7 +38,7 @@
 - [x] Versão final identificada
 - [x] Nenhuma credencial ou dado sensível versionado
 - [x] `ENTREGA.md` atualizado
-- [ ] Tag `v2.0-av2` criada e enviada ao GitHub
+- [x] Tag `v2.0-av2` criada e enviada ao GitHub
 
 ## Documentos relacionados
 

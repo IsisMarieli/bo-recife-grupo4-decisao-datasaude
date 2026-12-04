@@ -36,7 +36,7 @@
 
 - [ ] Repositório organizado
 - [ ] Versão final identificada
-- [ ] Nenhuma credencial ou dado sensível versionado
+- [ x ] Nenhuma credencial ou dado sensível versionado
 - [ ] `ENTREGA.md` atualizado
 - [ ] Tag `v2.0-av2` criada e enviada ao GitHub
 
